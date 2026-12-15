@@ -1,0 +1,61 @@
+{
+  "title": "Package Health & Security Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "packages": {
+      "title": "Packages to Audit",
+      "type": "array",
+      "description": "List of packages in 'ecosystem:name' or 'ecosystem:name@version' format (e.g., 'npm:lodash@4.17.20', 'pypi:requests', 'crates:serde'). Supported ecosystems: npm, pypi, crates.",
+      "editor": "stringList",
+      "prefill": [
+        "npm:lodash",
+        "pypi:requests",
+        "crates:serde"
+      ],
+      "default": []
+    },
+    "manifestType": {
+      "title": "Optional Manifest Format",
+      "type": "string",
+      "description": "If you paste a dependency manifest below, select its format so all dependencies are automatically extracted and audited.",
+      "enum": ["none", "package.json", "requirements.txt", "Cargo.toml"],
+      "default": "none"
+    },
+    "manifestContent": {
+      "title": "Optional Manifest Content",
+      "type": "string",
+      "description": "Paste raw package.json, requirements.txt, or Cargo.toml content to bulk-audit every listed dependency.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "includeDevDependencies": {
+      "title": "Include devDependencies (package.json)",
+      "type": "boolean",
+      "description": "When auditing a package.json manifest, also include devDependencies.",
+      "default": false
+    },
+    "checkVulnerabilities": {
+      "title": "Query Live OSV.dev CVE Advisories",
+      "type": "boolean",
+      "description": "Check each package against Google's OSV.dev open-source vulnerability database.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of packages audited concurrently (1-10). Keep low to respect public registry rate limits.",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 4
+    },
+    "maxPackages": {
+      "title": "Maximum Packages to Audit",
+      "type": "integer",
+      "description": "Safety cap on total packages audited in a single run.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Package Health Audit Results",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Audited Packages Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

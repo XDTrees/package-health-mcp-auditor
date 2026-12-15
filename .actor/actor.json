@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "package-health-mcp-auditor",
+  "title": "Package Health & CVE Auditor (npm, PyPI, crates.io) - MCP Ready",
+  "description": "Audit open-source packages across npm, PyPI, and crates.io for live OSV.dev CVE vulnerabilities, deprecation/abandonment, license risk, and slopsquatting signals. Zero-proxy, fast JSON + LLM-ready summaries.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

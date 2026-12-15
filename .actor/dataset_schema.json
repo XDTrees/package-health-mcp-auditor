@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Package Health Overview",
+      "transformation": {
+        "fields": [
+          "ecosystem",
+          "packageName",
+          "auditedVersion",
+          "latestVersion",
+          "healthScore",
+          "grade",
+          "riskLevel",
+          "recommendedAction",
+          "vulnerabilityCount",
+          "license",
+          "licenseCategory",
+          "daysSinceLastRelease",
+          "monthlyDownloads",
+          "llmSummary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ecosystem": { "label": "Ecosystem", "format": "text" },
+          "packageName": { "label": "Package", "format": "text" },
+          "auditedVersion": { "label": "Version", "format": "text" },
+          "healthScore": { "label": "Score (0-100)", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "riskLevel": { "label": "Risk", "format": "text" },
+          "recommendedAction": { "label": "Action", "format": "text" },
+          "vulnerabilityCount": { "label": "CVEs", "format": "number" },
+          "license": { "label": "License", "format": "text" },
+          "daysSinceLastRelease": { "label": "Days Stale", "format": "number" },
+          "monthlyDownloads": { "label": "Monthly DLs", "format": "number" },
+          "llmSummary": { "label": "LLM Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}
